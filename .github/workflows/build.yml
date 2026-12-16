@@ -1,3 +1,4 @@
+
 name: CI & Debug Build
 
 on:
@@ -25,6 +26,47 @@ jobs:
         run: |
           test -f "Mochy_RU_10.2.2_cumulative_source_patch_stage50(1).zip"
           unzip -o "Mochy_RU_10.2.2_cumulative_source_patch_stage50(1).zip" -d .
+
+      - name: Remove duplicate Russian resources
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+          ET.register_namespace("tools", "http://schemas.android.com/tools")
+
+          base = Path("app/src/main/res/values-ru")
+          seen = {}
+          removed = []
+
+          for path in sorted(base.glob("*.xml")):
+              tree = ET.parse(path)
+              root = tree.getroot()
+              changed = False
+
+              for item in list(root):
+                  name = item.get("name")
+                  if not name:
+                      continue
+
+                  key = (item.tag, name)
+
+                  if key in seen:
+                      root.remove(item)
+                      removed.append((name, str(path), seen[key]))
+                      changed = True
+                  else:
+                      seen[key] = str(path)
+
+              if changed:
+                  tree.write(path, encoding="utf-8", xml_declaration=True)
+
+          print(f"Removed {len(removed)} duplicate Russian resources.")
+
+          for name, duplicate_file, kept_file in removed:
+              print(f"{name}: kept {kept_file}; removed from {duplicate_file}")
+          PY
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
