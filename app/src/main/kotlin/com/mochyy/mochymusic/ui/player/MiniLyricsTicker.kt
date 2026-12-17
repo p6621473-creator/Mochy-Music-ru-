@@ -217,7 +217,7 @@ internal fun MiniLyricsTicker(
     val stack = remember(lines) { TickerStack() }
 
     // the line gets the card's own row, a taller card hangs the reading and translation under it and lists what comes next below as its own list, clipped as a whole
-    Column(modifier = modifier.clipToBounds()) {
+    Column(modifier = modifier.clipToBounds().clickable(onClick = onOpenLyrics)) {
         AnimatedContent(
             targetState = shown,
             transitionSpec = {
