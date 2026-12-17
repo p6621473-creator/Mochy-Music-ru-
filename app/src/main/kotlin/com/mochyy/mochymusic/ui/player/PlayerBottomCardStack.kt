@@ -336,11 +336,12 @@ internal fun PlayerBottomCardStack(
                 ) {
                     if (page == PlayerPage.LYRICS) {
                         MiniLyricsTicker(
-                            lines = lines,
-                            loaded = lyricsEntity != null,
-                            morph = morph,
-                            growthProvider = lyricsGrowth,
-                            modifier = Modifier
+    lines = lines,
+    loaded = lyricsEntity != null,
+    morph = morph,
+    growthProvider = lyricsGrowth,
+    onOpenLyrics = { onOpen(PlayerPage.LYRICS) },
+    modifier = Modifier
                                 .fillMaxSize()
                                 .padding(start = LyricContentStart, end = LyricContentStart),
                         )
