@@ -187,6 +187,7 @@ internal fun MiniLyricsTicker(
     /** Lyrics have been looked up (an empty [lines] then means there are none). */
     loaded: Boolean,
     morph: CardMorphState,
+    onOpenLyrics: () -> Unit = {},
     modifier: Modifier = Modifier,
     // how much taller than usual the card is in px, the line keeps the card's usual row at the top and its reading, translation and the lines after it go under
     growthProvider: () -> Float = { 0f },
